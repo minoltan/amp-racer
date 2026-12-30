@@ -1,0 +1,11 @@
+{
+  "name": "S3 Hauler",
+  "backstory": "Eleven nines of reliability. It has never DNF'd. The boot holds an object store's worth of spare parts.",
+  "bodyColour": "#569A31",
+  "accentColour": "#F7F7F7",
+  "stats": {
+    "topSpeed": 5,
+    "grip": 8,
+    "boost": 7
+  }
+}
