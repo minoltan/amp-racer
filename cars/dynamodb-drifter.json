@@ -1,0 +1,11 @@
+{
+  "name": "DynamoDB Drifter",
+  "backstory": "Single-digit millisecond response time \u2014 that's the steering. Auto-scales its downforce in tight corners.",
+  "bodyColour": "#4053D6",
+  "accentColour": "#FF9900",
+  "stats": {
+    "topSpeed": 6,
+    "grip": 9,
+    "boost": 5
+  }
+}
