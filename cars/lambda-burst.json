@@ -1,0 +1,11 @@
+﻿{
+    "bodyColour":  "#FF9900",
+    "accentColour":  "#232F3E",
+    "name":  "Lambda Burst",
+    "backstory":  "Zero cold-start lag, zero warm-up laps. It runs for exactly the time it needs and then vanishes from the grid.",
+    "stats":  {
+                  "grip":  5,
+                  "boost":  9,
+                  "topSpeed":  6
+              }
+}
