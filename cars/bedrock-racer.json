@@ -1,0 +1,11 @@
+{
+  "name": "Bedrock Racer",
+  "backstory": "Foundation model under the hood. It predicts the apex before the corner appears on screen.",
+  "bodyColour": "#7B2FBE",
+  "accentColour": "#FF9900",
+  "stats": {
+    "topSpeed": 7,
+    "grip": 6,
+    "boost": 7
+  }
+}
