@@ -1,0 +1,11 @@
+{
+  "name": "IAM Ironclad",
+  "backstory": "Least-privilege suspension \u2014 only the downforce strictly required. Every permission is explicitly granted.",
+  "bodyColour": "#DD344C",
+  "accentColour": "#F8F9FA",
+  "stats": {
+    "topSpeed": 6,
+    "grip": 8,
+    "boost": 6
+  }
+}
