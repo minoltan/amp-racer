@@ -3,8 +3,9 @@
   "version": "0.1.0",
   "private": true,
   "scripts": {
-    "dev": "next dev",
-    "build": "next build",
+    "cars": "node scripts/collect-cars.mjs",
+    "dev": "npm run cars && next dev",
+    "build": "npm run cars && next build",
     "start": "next start",
     "lint": "eslint"
   },

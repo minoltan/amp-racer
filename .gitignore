@@ -43,3 +43,6 @@ next-env.d.ts
 
 .secrets/
 /amplify.local.json
+
+# made from cars/*.json by scripts/collect-cars.mjs
+/lib/designer-cars.json

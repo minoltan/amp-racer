@@ -4,7 +4,7 @@ import { useState, type RefObject } from "react";
 import { useThree } from "@react-three/fiber";
 import * as THREE from "three";
 import { WHEEL_RADIUS, carParts } from "@/lib/car-shapes";
-import { MODELS, PAINTS, chooseCar, type CarChoice } from "@/lib/garage";
+import { DESIGNER_CARS, MODELS, PAINTS, chooseCar, isDesignerCar, type CarChoice } from "@/lib/garage";
 import { PanelDialog, optionStyle, titleStyle } from "./auth-ui";
 
 // What the paint and glass reflect, rendered once per canvas for day and for night.
@@ -114,7 +114,7 @@ export function Car({ choice, daytime, rival, carRef, tailRef, flameRef, undergl
   const envMap = reflectionsFor(useThree((state) => state.gl), daytime);
   const [aim] = useState(() => new THREE.Object3D());
   const { body, cabin, details, wheel, wheels, front, rear } = carParts(choice.model);
-  const { color } = PAINTS.find((p) => p.id === choice.paint)!;
+  const { color, accent } = PAINTS.find((p) => p.id === choice.paint) ?? PAINTS[0];
   const paint = (attach?: string) => (
     <meshPhysicalMaterial
       attach={attach} color={color} emissive={color} emissiveIntensity={daytime ? 0 : 0.1} metalness={0.2}
@@ -208,7 +208,8 @@ export function Car({ choice, daytime, rival, carRef, tailRef, flameRef, undergl
               </mesh>
               <mesh geometry={wheel.rim}>
                 <meshStandardMaterial
-                  color={choice.model === "falcata" ? "#3a3d45" : "#b9bec9"} metalness={0.95} roughness={0.26}
+                  color={accent ?? (choice.model === "falcata" ? "#3a3d45" : "#b9bec9")} metalness={0.95}
+                  roughness={0.26}
                   envMap={envMap} envMapIntensity={1.3} side={THREE.DoubleSide}
                 />
               </mesh>
@@ -218,7 +219,7 @@ export function Car({ choice, daytime, rival, carRef, tailRef, flameRef, undergl
             </group>
           </group>
           <mesh geometry={wheel.caliper} rotation-y={w.right ? 0 : Math.PI}>
-            <meshStandardMaterial color={CALIPERS[choice.model]} roughness={0.4} envMap={envMap} />
+            <meshStandardMaterial color={accent ?? CALIPERS[choice.model]} roughness={0.4} envMap={envMap} />
           </mesh>
         </group>
       ))}
@@ -228,6 +229,7 @@ export function Car({ choice, daytime, rival, carRef, tailRef, flameRef, undergl
 
 /** Picks the car. The game pauses and circles it meanwhile, so every choice shows at once. */
 export function GarageDialog({ choice, onClose }: { choice: CarChoice; onClose: () => void }) {
+  const chosen = PAINTS.find((p) => p.id === choice.paint) ?? PAINTS[0];
   return (
     <PanelDialog label="Choose your car" closeLabel="Back to the race" beside onClose={onClose}>
       <h2 className={titleStyle}>Choose your car</h2>
@@ -246,12 +248,12 @@ export function GarageDialog({ choice, onClose }: { choice: CarChoice; onClose: 
           ))}
         </div>
       </fieldset>
-      <fieldset>
+      <fieldset className="mb-5">
         <legend className="mb-2 text-[#a3b3d6]">
-          Paint: <span className="text-[#e3eaff]">{PAINTS.find((p) => p.id === choice.paint)!.name}</span>
+          Paint: <span className="text-[#e3eaff]">{isDesignerCar(chosen) ? "designer livery" : chosen.name}</span>
         </legend>
         <div className="flex gap-2">
-          {PAINTS.map((paint) => (
+          {PAINTS.filter((paint) => !isDesignerCar(paint)).map((paint) => (
             <label key={paint.id} title={paint.name} className={`${optionStyle} p-1 has-checked:border-2`}>
               <input
                 type="radio" name="paint" aria-label={paint.name} className="sr-only"
@@ -262,6 +264,29 @@ export function GarageDialog({ choice, onClose }: { choice: CarChoice; onClose: 
           ))}
         </div>
       </fieldset>
+      {DESIGNER_CARS.length > 0 && (
+        <fieldset>
+          <legend className="mb-2 text-[#a3b3d6]">Designer cars</legend>
+          <div className="flex max-h-64 flex-col gap-2 overflow-y-auto pr-1">
+            {DESIGNER_CARS.map((car) => (
+              <label key={car.id} className={`${optionStyle} flex items-start gap-3 px-3 py-2`}>
+                <input
+                  type="radio" name="paint" className="sr-only"
+                  checked={choice.paint === car.id} onChange={() => chooseCar({ paint: car.id })}
+                />
+                <span
+                  aria-hidden className="mt-0.5 block size-6 shrink-0"
+                  style={{ background: `linear-gradient(135deg, ${car.color} 60%, ${car.accent} 60%)` }}
+                />
+                <span>
+                  <span className="block font-bold">{car.name}</span>
+                  {car.backstory && <span className="block text-xs text-[#a3b3d6]">{car.backstory}</span>}
+                </span>
+              </label>
+            ))}
+          </div>
+        </fieldset>
+      )}
       <p className="mt-5 text-xs text-[#a3b3d6]">Every car drives the same, so lap times stay fair.</p>
     </PanelDialog>
   );

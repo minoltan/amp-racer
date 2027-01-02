@@ -1,4 +1,5 @@
 import { useSyncExternalStore } from "react";
+import designerCars from "./designer-cars.json";
 
 // The cars only differ in looks. They all drive the same, so lap times stay comparable.
 export const MODELS = [
@@ -7,17 +8,26 @@ export const MODELS = [
   { id: "broadway", name: "Broadway 70", kind: "Classic muscle car" },
 ] as const;
 
-export const PAINTS = [
+/** A paint, or a designer car's livery: its body colour, plus an accent for the brakes and rims. */
+export type Paint = { id: string; name: string; color: string; accent?: string; backstory?: string };
+
+const STOCK_PAINTS: Paint[] = [
   { id: "taxi", name: "Taxi yellow", color: "#ffae00" },
   { id: "red", name: "Signal red", color: "#d00a14" },
   { id: "blue", name: "Harbour blue", color: "#0d4fd0" },
   { id: "green", name: "Park green", color: "#0d6238" },
   { id: "silver", name: "Steel silver", color: "#b4bbc6" },
   { id: "black", name: "Midnight black", color: "#0b0c10" },
-] as const;
+];
+
+/** The cars in cars/*.json, collected by scripts/collect-cars.mjs. Only their looks are used. */
+export const DESIGNER_CARS: Paint[] = designerCars;
+
+export const PAINTS: Paint[] = [...STOCK_PAINTS, ...DESIGNER_CARS];
+export const isDesignerCar = (paint: Paint) => paint.id.startsWith("designer-");
 
 export type ModelId = (typeof MODELS)[number]["id"];
-export type PaintId = (typeof PAINTS)[number]["id"];
+export type PaintId = string;
 export type CarChoice = { model: ModelId; paint: PaintId };
 
 const KEY = "amp-racer:car";
