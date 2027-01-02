@@ -1,0 +1,11 @@
+{
+  "name": "Desert Mirage",
+  "backstory": "Looks like it's not there in daylight \u2014 heat-shimmer wrap paint. Drivers swear it disappears on the longest straights.",
+  "bodyColour": "#F4E0B0",
+  "accentColour": "#D2691E",
+  "stats": {
+    "topSpeed": 8,
+    "grip": 6,
+    "boost": 6
+  }
+}
