@@ -1,0 +1,22 @@
+{
+  "name": "amp-racer",
+  "env": {
+    "production": {},
+    "preview": {}
+  },
+  "deploy": {
+    "install": "npm ci",
+    "build": "npx @aws-amplifygen3/adapter-nextjs",
+    "output_directory": ".amplify"
+  },
+  "backend": {
+    "auth": {
+      "appName": "amp-racer",
+      "emailAndPassword": {
+        "enabled": true,
+        // Anyone can register, but must open the link emailed to them before they can race.
+        "requireEmailVerification": true
+      }
+    }
+  }
+}
