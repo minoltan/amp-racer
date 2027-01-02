@@ -1,0 +1,11 @@
+{
+  "name": "Fremont Flasher",
+  "backstory": "Fremont Street's light canopy inspired every surface decal. Under UV it looks like a walking disco.",
+  "bodyColour": "#FF00FF",
+  "accentColour": "#FFFF00",
+  "stats": {
+    "topSpeed": 10,
+    "grip": 4,
+    "boost": 6
+  }
+}
