@@ -1,0 +1,11 @@
+{
+  "name": "ECS Swarm",
+  "backstory": "Races as a fleet of micro-cars that share one lap time. If one crashes the others reschedule instantly.",
+  "bodyColour": "#0E4D92",
+  "accentColour": "#17A589",
+  "stats": {
+    "topSpeed": 7,
+    "grip": 7,
+    "boost": 6
+  }
+}
