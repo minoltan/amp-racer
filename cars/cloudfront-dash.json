@@ -1,0 +1,11 @@
+{
+  "name": "CloudFront Dash",
+  "backstory": "Distributed across 400 edge locations, so it always starts from closest to the finish line. Opponents hate it.",
+  "bodyColour": "#1A9C3E",
+  "accentColour": "#00A8E8",
+  "stats": {
+    "topSpeed": 9,
+    "grip": 5,
+    "boost": 6
+  }
+}
