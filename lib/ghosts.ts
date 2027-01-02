@@ -16,8 +16,11 @@ export function recordFrame(r: Recording, seconds: number, x: number, z: number,
   r.last = next;
 }
 
-/** The finished path, or null if the lap was too long to keep. */
-export const finishedPath = (r: Recording) => (r.path.length > MAX_FRAMES * 4 ? null : r.path);
+const MIN_FRAMES = 8; // fewer than this means saveLap fired before the car was moving
+
+/** The finished path, or null if it is too short or too long to be a valid lap. */
+export const finishedPath = (r: Recording) =>
+  r.path.length < MIN_FRAMES * 4 || r.path.length > MAX_FRAMES * 4 ? null : r.path;
 
 export type Lap = { player: string; lap_time_ms: number; created_at: string };
 export type Ghost = {
