@@ -1,0 +1,11 @@
+{
+  "name": "High Roller",
+  "backstory": "Modelled after the High Roller observation wheel, it carries extra weight high up \u2014 giving it freakish grip around long sweeping bends.",
+  "bodyColour": "#FFD700",
+  "accentColour": "#8B0000",
+  "stats": {
+    "topSpeed": 5,
+    "grip": 9,
+    "boost": 6
+  }
+}
